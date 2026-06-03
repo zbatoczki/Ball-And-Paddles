@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://dv1uuf8ekm2l5"]
+
+[ext_resource type="Script" uid="uid://dvo8qc6y3y1ly" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://b2di3chglqiqx" path="res://ball.gd" id="2_0xm2m"]
+[ext_resource type="AudioStream" uid="uid://bi62yg2vfec7e" path="res://paddle_hit.wav" id="3_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://kst4jjogcqg2" path="res://wall_hit.wav" id="4_lquwl"]
+[ext_resource type="FontFile" uid="uid://bsv7hdfo1r1ue" path="res://pixel_font.ttf" id="5_7mycd"]
+[ext_resource type="AudioStream" uid="uid://dm031afin7xbn" path="res://score.wav" id="5_lquwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(15, 114)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(15, 15)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0xm2m"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_h2yge"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_0xm2m"]
+color = Color(1, 1, 1, 1)
+thickness = 3
+vertical = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.3032328, 0.30323285, 0.30323276, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+
+[node name="Main" type="Node" unique_id=1043716819]
+script = ExtResource("1_h2yge")
+paddle_speed = 500
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1552621261]
+offset_right = 1152.0
+offset_bottom = 648.0
+scale = Vector2(1, 0.99457973)
+color = Color(0, 0, 0, 1)
+
+[node name="paddle_left" type="CharacterBody2D" parent="." unique_id=571723043 groups=["paddle"]]
+position = Vector2(93, 276)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="paddle_left" unique_id=1305475806]
+offset_right = 15.0
+offset_bottom = 114.0
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="paddle_left" unique_id=936316277]
+position = Vector2(7.5, 57)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="paddle_right" type="CharacterBody2D" parent="." unique_id=642146874 groups=["paddle"]]
+position = Vector2(1053, 276)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="paddle_right" unique_id=880173895]
+offset_right = 15.0
+offset_bottom = 114.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="paddle_right" unique_id=2050036071]
+position = Vector2(7.5, 57)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="ball" type="CharacterBody2D" parent="." unique_id=1780685200]
+position = Vector2(576, 324)
+script = ExtResource("2_0xm2m")
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="ball" unique_id=1304815968]
+offset_right = 15.0
+offset_bottom = 15.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ball" unique_id=1537231681]
+position = Vector2(7.5, 7.5)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="ball" unique_id=1536505840]
+position = Vector2(10, 10)
+rect = Rect2(-10, -10, 15, 15)
+show_rect = false
+
+[node name="paddle_hit_sound" type="AudioStreamPlayer" parent="ball" unique_id=634946000]
+stream = ExtResource("3_1bvp3")
+
+[node name="wall_hit_sound" type="AudioStreamPlayer" parent="ball" unique_id=775420399]
+stream = ExtResource("4_lquwl")
+
+[node name="wall_top" type="StaticBody2D" parent="." unique_id=1849168437 groups=["wall"]]
+position = Vector2(576, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall_top" unique_id=562440634]
+shape = SubResource("WorldBoundaryShape2D_0xm2m")
+
+[node name="wall_bottom" type="StaticBody2D" parent="." unique_id=1552164353 groups=["wall"]]
+position = Vector2(576, 648)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall_bottom" unique_id=1517028088]
+shape = SubResource("WorldBoundaryShape2D_h2yge")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1199597980]
+
+[node name="PanelContainer" type="MarginContainer" parent="CanvasLayer" unique_id=591747087]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer" unique_id=1082306350]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=917997384]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="player1_score_label" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=408613721]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_7mycd")
+theme_override_font_sizes/font_size = 75
+text = "0"
+horizontal_alignment = 2
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1703528324]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_0xm2m")
+
+[node name="player2_score_label" type="Label" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1405991099]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_7mycd")
+theme_override_font_sizes/font_size = 75
+text = "0"
+
+[node name="ResetButton" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=399532578]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_fonts/font = ExtResource("5_7mycd")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_0xm2m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1bvp3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h2yge")
+text = "RESET"
+
+[node name="score_sound" type="AudioStreamPlayer" parent="." unique_id=521651566]
+stream = ExtResource("5_lquwl")
+
+[connection signal="screen_exited" from="ball/VisibleOnScreenNotifier2D" to="." method="on_ball_exited_screen"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/ResetButton" to="." method="on_reset_button_pressed"]
